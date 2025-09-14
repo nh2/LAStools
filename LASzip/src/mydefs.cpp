@@ -44,3 +44,29 @@ wchar_t* UTF8toUTF16(const char* utf8)
   return utf16;
 }
 #endif
+
+// simple NON BOOST implementations
+void to_lower(std::string& in) {
+  for (size_t i = 0; i < in.size(); i++) in[i] = std::tolower(in[i]);
+  return;
+}
+
+/// <summary>
+/// Check if file has a certain file extension (case insensitive)
+/// </summary>
+/// <param name="fn">filename</param>
+/// <param name="ext">extension, like ".laz" or "laz"</param>
+/// <returns>TRUE if filename has the given extension</returns>
+bool HasFileExt(std::string fn, std::string ext) {
+  if (fn.empty()) return false;
+  if (ext.empty()) return false;
+  if (ext[0] != '.') ext = '.' + ext;
+  to_lower(ext);
+  to_lower(fn);
+  return (fn.substr(fn.find_last_of(".")) == ext);
+}
+
+// checks if given file is a las/laz file
+bool IsLasLazFile(std::string fn) {
+  return HasFileExt(fn, "las") || HasFileExt(fn, "laz");
+}

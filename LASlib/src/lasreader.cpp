@@ -876,7 +876,7 @@ LASreader* LASreadOpener::open(const CHAR* other_file_name, BOOL reset_after_oth
 			{
 				transform->setPointSource(file_name_current + files_are_flightlines + files_are_flightlines_index);
 			}
-			if (strstr(file_name, ".las") || strstr(file_name, ".laz") || strstr(file_name, ".LAS") || strstr(file_name, ".LAZ"))
+			if (IsLasLazFile(std::string(file_name)))
 			{
 				LASreaderLAS* lasreaderlas;
 				if (scale_factor == 0 && offset == 0)

@@ -261,4 +261,8 @@ inline void ENDIAN_SWAP_64(const U8* from, U8* to)
 wchar_t* UTF8toUTF16(const char* utf8);
 #endif
 
+#include <string>
+
+bool IsLasLazFile(std::string fn);
+
 #endif
